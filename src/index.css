@@ -1,0 +1,724 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: #FAF6EE;
+  }
+
+  body {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background-color: #FFF8F0;
+    color: #2D3748;
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS Safari / mobile WebViews from auto-zooming viewport on text input focus */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="date"]):not([type="time"]),
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Dynamic viewport helpers with 100vh fallback for older Android 8/9/10 WebViews */
+.app-viewport-lock {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.app-min-viewport {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.modal-max-vh {
+  max-height: 88vh;
+  max-height: 88dvh;
+}
+
+.kundli-chart-box {
+  width: 100%;
+  max-width: min(100%, 42vh);
+  max-width: min(100%, 42dvh);
+}
+
+@media (min-width: 640px) {
+  .kundli-chart-box {
+    max-width: 360px;
+  }
+}
+
+/* Safe-area padding for notched/punch-hole/gesture-bar Android & iOS devices */
+@layer utilities {
+  .safe-pt {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .chat-bar-clearance {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .safe-px {
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+  }
+
+  .safe-modal-inset {
+    padding-top: max(0.625rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(0.625rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.625rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.625rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* On ultra-short screens or when Android soft keyboard shrinks viewport, allow graceful card scroll */
+@media (max-height: 560px) {
+  .app-viewport-lock {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .app-home-main-scroll {
+    overflow-y: auto !important;
+    justify-content: flex-start !important;
+  }
+}
+
+/* Hide scrollbars cleanly while keeping smooth horizontal swipe gestures */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ssaFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ssaChartFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.978);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ssa-fade-in {
+  animation: ssaFadeInUp 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ssa-chart-fade-in {
+  animation: ssaChartFadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssa-fade-in,
+  .ssa-chart-fade-in {
+    animation: none;
+  }
+}
+
+.font-serif-title {
+  font-family: 'Playfair Display', 'Cinzel', 'Noto Sans Devanagari', serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+}
+
+.vedic-dt-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.vedic-dt-input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* Screen vs Print visibility helpers */
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 11mm 16mm 11mm;
+
+  @top-left {
+    content: "श्री सम्पूर्ण एस्ट्रोलॉजी • Shree Sampournaa Astrology";
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    font-size: 8pt;
+    color: #6E1414;
+    border-bottom: 0.5pt solid #D4AF37;
+    padding-bottom: 3pt;
+  }
+
+  @top-right {
+    content: "वैदिक एवं केपी ज्योतिष रिपोर्ट";
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    font-size: 8pt;
+    color: #8B1E1E;
+    border-bottom: 0.5pt solid #D4AF37;
+    padding-bottom: 3pt;
+  }
+
+  @bottom-left {
+    content: "श्री सम्पूर्ण एस्ट्रोलॉजी";
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    font-size: 8pt;
+    color: #6B5B4E;
+  }
+
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'Poppins', sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    color: #6E1414;
+  }
+}
+
+@page :first {
+  margin: 10mm;
+
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* =========================================================
+   COMPLETE WARM SACRED DARK MODE COVERAGE (.ssa-app-shell)
+   Exempts .print-only, [data-pdf-light], and @media print
+   ========================================================= */
+html.dark,
+html.dark body {
+  background-color: #120e0d !important;
+  color: #f3ece4 !important;
+  color-scheme: dark;
+}
+
+/* Primary Card & Modal Surfaces */
+html.dark .ssa-app-shell .bg-\[\#FFFDF9\],
+html.dark .ssa-app-shell .bg-\[\#FFFDF9\]\/95,
+html.dark .ssa-app-shell .bg-\[\#FFFDF7\],
+html.dark .ssa-app-shell .bg-white,
+html.dark .ssa-app-shell .bg-white\/95,
+html.dark .ssa-app-shell .bg-white\/90,
+html.dark .ssa-app-shell .bg-white\/85,
+html.dark .ssa-app-shell .bg-white\/80,
+html.dark .ssa-app-shell .bg-white\/75,
+html.dark .ssa-app-shell .bg-white\/70,
+html.dark .ssa-app-shell .bg-white\/60,
+html.dark .ssa-app-shell .bg-\[\#F7F5EE\] {
+  background-color: #1d1614 !important;
+}
+
+/* Warm Card Gradients (e.g. HelpCentre & ExtendedAstroTabs) */
+html.dark .ssa-app-shell .bg-gradient-to-br.from-\[\#FFFDF9\],
+html.dark .ssa-app-shell .bg-gradient-to-br.from-\[\#FFFDF7\] {
+  --tw-gradient-from: #1d1614 var(--tw-gradient-from-position) !important;
+  --tw-gradient-via: #241b18 var(--tw-gradient-via-position) !important;
+  --tw-gradient-to: #2d221e var(--tw-gradient-to-position) !important;
+  background-image: linear-gradient(to bottom right, #1d1614, #241b18, #2d221e) !important;
+}
+
+/* Secondary / Nested Cream Surfaces */
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\],
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/95,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/90,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/85,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/80,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/75,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/70,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/60,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/50,
+html.dark .ssa-app-shell .bg-\[\#FAF6EE\]\/40,
+html.dark .ssa-app-shell .bg-gray-50,
+html.dark .ssa-app-shell .bg-gray-50\/50,
+html.dark .ssa-app-shell .bg-gray-100,
+html.dark .ssa-app-shell .bg-slate-50,
+html.dark .ssa-app-shell .bg-slate-100 {
+  background-color: #271e1b !important;
+}
+
+/* Accent Warm Table Headers & Subtle Badges */
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\],
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/90,
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/85,
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/80,
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/75,
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/70,
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/60,
+html.dark .ssa-app-shell .bg-\[\#F3E9D2\]\/40,
+html.dark .ssa-app-shell .bg-\[\#E5D8BF\]\/70,
+html.dark .ssa-app-shell .bg-\[\#EFE8DA\],
+html.dark .ssa-app-shell .bg-\[\#EFE6D5\],
+html.dark .ssa-app-shell .bg-\[\#EADAB8\],
+html.dark .ssa-app-shell .bg-\[\#EADAB8\]\/70,
+html.dark .ssa-app-shell .bg-\[\#F5EBD4\],
+html.dark .ssa-app-shell .bg-\[\#FFF8F0\],
+html.dark .ssa-app-shell .bg-\[\#FFF5C0\] {
+  background-color: #322621 !important;
+}
+
+/* Tinted Status Surfaces */
+html.dark .ssa-app-shell .bg-emerald-50,
+html.dark .ssa-app-shell .bg-emerald-50\/80,
+html.dark .ssa-app-shell .bg-emerald-50\/75,
+html.dark .ssa-app-shell .bg-emerald-50\/70,
+html.dark .ssa-app-shell .bg-emerald-50\/60,
+html.dark .ssa-app-shell .bg-emerald-50\/55,
+html.dark .ssa-app-shell .bg-emerald-50\/50,
+html.dark .ssa-app-shell .bg-emerald-50\/40,
+html.dark .ssa-app-shell .bg-emerald-100,
+html.dark .ssa-app-shell .bg-emerald-200,
+html.dark .ssa-app-shell .bg-emerald-200\/80,
+html.dark .ssa-app-shell .bg-\[\#14532D\]\/12 {
+  background-color: #112b20 !important;
+}
+html.dark .ssa-app-shell .bg-\[\#14532D\]\/12,
+html.dark .ssa-app-shell .text-\[\#14532D\]:not(.bg-\[\#DCFCE7\]),
+html.dark .ssa-app-shell .text-\[\#166534\]:not(.bg-\[\#DCFCE7\]),
+html.dark .ssa-app-shell .bg-emerald-50 .text-emerald-950,
+html.dark .ssa-app-shell .bg-emerald-50 .text-emerald-900,
+html.dark .ssa-app-shell .bg-emerald-50 .text-emerald-800,
+html.dark .ssa-app-shell .bg-emerald-100,
+html.dark .ssa-app-shell .text-emerald-950,
+html.dark .ssa-app-shell .text-emerald-900,
+html.dark .ssa-app-shell .text-emerald-800,
+html.dark .ssa-app-shell .text-emerald-700 {
+  color: #a7f3d0 !important;
+}
+html.dark .ssa-app-shell .border-emerald-200,
+html.dark .ssa-app-shell .border-emerald-300,
+html.dark .ssa-app-shell .border-emerald-400 {
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+html.dark .ssa-app-shell .bg-rose-50,
+html.dark .ssa-app-shell .bg-rose-50\/80,
+html.dark .ssa-app-shell .bg-rose-50\/75,
+html.dark .ssa-app-shell .bg-rose-50\/70,
+html.dark .ssa-app-shell .bg-rose-50\/60,
+html.dark .ssa-app-shell .bg-rose-50\/40,
+html.dark .ssa-app-shell .bg-rose-50\/30,
+html.dark .ssa-app-shell .bg-rose-100,
+html.dark .ssa-app-shell .bg-rose-200,
+html.dark .ssa-app-shell .bg-rose-200\/80,
+html.dark .ssa-app-shell .bg-red-50,
+html.dark .ssa-app-shell .bg-red-50\/70,
+html.dark .ssa-app-shell .bg-red-50\/30,
+html.dark .ssa-app-shell .bg-red-50\/20,
+html.dark .ssa-app-shell .bg-red-100 {
+  background-color: #2f1419 !important;
+}
+html.dark .ssa-app-shell .text-rose-950,
+html.dark .ssa-app-shell .text-rose-900,
+html.dark .ssa-app-shell .text-rose-800,
+html.dark .ssa-app-shell .text-rose-700,
+html.dark .ssa-app-shell .text-red-700,
+html.dark .ssa-app-shell .text-red-800,
+html.dark .ssa-app-shell .text-red-900,
+html.dark .ssa-app-shell .text-red-950,
+html.dark .ssa-app-shell .text-\[\#C62828\] {
+  color: #fecdd3 !important;
+}
+html.dark .ssa-app-shell .border-rose-200,
+html.dark .ssa-app-shell .border-rose-300,
+html.dark .ssa-app-shell .border-red-200,
+html.dark .ssa-app-shell .border-red-300 {
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+
+html.dark .ssa-app-shell .bg-amber-50,
+html.dark .ssa-app-shell .bg-amber-50\/80,
+html.dark .ssa-app-shell .bg-amber-50\/75,
+html.dark .ssa-app-shell .bg-amber-50\/70,
+html.dark .ssa-app-shell .bg-amber-50\/60,
+html.dark .ssa-app-shell .bg-amber-50\/45,
+html.dark .ssa-app-shell .bg-amber-50\/40,
+html.dark .ssa-app-shell .bg-amber-50\/30,
+html.dark .ssa-app-shell .bg-amber-100,
+html.dark .ssa-app-shell .bg-amber-200\/80,
+html.dark .ssa-app-shell .bg-orange-50,
+html.dark .ssa-app-shell .bg-orange-100,
+html.dark .ssa-app-shell .bg-yellow-50 {
+  background-color: #2e2212 !important;
+}
+html.dark .ssa-app-shell .text-amber-950,
+html.dark .ssa-app-shell .text-amber-900,
+html.dark .ssa-app-shell .text-amber-800,
+html.dark .ssa-app-shell .text-amber-700,
+html.dark .ssa-app-shell .text-orange-950,
+html.dark .ssa-app-shell .text-orange-800 {
+  color: #fde68a !important;
+}
+html.dark .ssa-app-shell .border-amber-200,
+html.dark .ssa-app-shell .border-amber-300,
+html.dark .ssa-app-shell .border-orange-200 {
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html.dark .ssa-app-shell .bg-sky-50,
+html.dark .ssa-app-shell .bg-sky-50\/85,
+html.dark .ssa-app-shell .bg-sky-100,
+html.dark .ssa-app-shell .bg-blue-50,
+html.dark .ssa-app-shell .bg-blue-50\/30,
+html.dark .ssa-app-shell .bg-blue-100,
+html.dark .ssa-app-shell .bg-indigo-50,
+html.dark .ssa-app-shell .bg-indigo-100,
+html.dark .ssa-app-shell .bg-teal-50,
+html.dark .ssa-app-shell .bg-cyan-50 {
+  background-color: #142438 !important;
+}
+html.dark .ssa-app-shell .text-sky-900,
+html.dark .ssa-app-shell .text-sky-800,
+html.dark .ssa-app-shell .text-blue-900,
+html.dark .ssa-app-shell .text-blue-800,
+html.dark .ssa-app-shell .text-indigo-900,
+html.dark .ssa-app-shell .text-teal-800 {
+  color: #bfdbfe !important;
+}
+html.dark .ssa-app-shell .border-sky-200,
+html.dark .ssa-app-shell .border-blue-300,
+html.dark .ssa-app-shell .border-indigo-200 {
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+html.dark .ssa-app-shell .bg-purple-50,
+html.dark .ssa-app-shell .bg-purple-50\/30,
+html.dark .ssa-app-shell .bg-purple-100 {
+  background-color: #29183b !important;
+}
+html.dark .ssa-app-shell .text-purple-800,
+html.dark .ssa-app-shell .text-purple-900,
+html.dark .ssa-app-shell .text-\[\#6B21A8\] {
+  color: #e9d5ff !important;
+}
+
+/* Text Ink Colors */
+html.dark .ssa-app-shell .text-\[\#6E1414\] {
+  color: #f5d076 !important;
+}
+html.dark .ssa-app-shell .text-\[\#8B1E1E\] {
+  color: #fda4af !important;
+}
+html.dark .ssa-app-shell .text-\[\#1F1F1F\],
+html.dark .ssa-app-shell .text-\[\#2D241E\],
+html.dark .ssa-app-shell .text-\[\#3B1818\],
+html.dark .ssa-app-shell .text-\[\#4A3B32\],
+html.dark .ssa-app-shell .text-gray-900,
+html.dark .ssa-app-shell .text-gray-800,
+html.dark .ssa-app-shell .text-slate-900,
+html.dark .ssa-app-shell .text-slate-800 {
+  color: #f3ece4 !important;
+}
+html.dark .ssa-app-shell .text-\[\#5C4B3B\],
+html.dark .ssa-app-shell .text-\[\#594A42\],
+html.dark .ssa-app-shell .text-\[\#6B5B4E\],
+html.dark .ssa-app-shell .text-\[\#7A6857\],
+html.dark .ssa-app-shell .text-\[\#8C7A6B\],
+html.dark .ssa-app-shell .text-gray-700,
+html.dark .ssa-app-shell .text-gray-600,
+html.dark .ssa-app-shell .text-gray-500,
+html.dark .ssa-app-shell .text-gray-400,
+html.dark .ssa-app-shell .text-slate-600 {
+  color: #cbbba8 !important;
+}
+
+/* Chart Legend Relationship Colors on Dark Surfaces */
+html.dark .ssa-app-shell .text-\[\#15803D\],
+html.dark .ssa-app-shell .text-\[\#16a34a\] {
+  color: #4ade80 !important;
+}
+html.dark .ssa-app-shell .text-\[\#1D4ED8\] {
+  color: #60a5fa !important;
+}
+html.dark .ssa-app-shell .text-\[\#B45309\] {
+  color: #fbbf24 !important;
+}
+html.dark .ssa-app-shell .text-\[\#DC2626\],
+html.dark .ssa-app-shell .text-\[\#dc2626\] {
+  color: #f87171 !important;
+}
+
+/* Preserve white text on solid crimson/brand/dark CTA buttons */
+html.dark .ssa-app-shell .text-white,
+html.dark .ssa-app-shell .bg-sky-700,
+html.dark .ssa-app-shell .bg-sky-700 *,
+html.dark .ssa-app-shell .bg-indigo-700,
+html.dark .ssa-app-shell .bg-indigo-700 *,
+html.dark .ssa-app-shell .bg-\[\#8B1E1E\],
+html.dark .ssa-app-shell .bg-\[\#8B1E1E\] * {
+  color: #ffffff !important;
+}
+html.dark .ssa-app-shell .bg-\[\#8B1E1E\] .text-\[\#F5D076\] {
+  color: #f5d076 !important;
+}
+
+/* Form Controls */
+html.dark .ssa-app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark .ssa-app-shell select,
+html.dark .ssa-app-shell textarea {
+  background-color: #271e1b !important;
+  color: #f3ece4 !important;
+  border-color: #6b5229 !important;
+}
+html.dark .ssa-app-shell input::placeholder,
+html.dark .ssa-app-shell textarea::placeholder {
+  color: #9e8d7a !important;
+}
+
+/* Borders & Dividers */
+html.dark .ssa-app-shell .border-\[\#D8C8A8\],
+html.dark .ssa-app-shell .border-\[\#E5D8BF\],
+html.dark .ssa-app-shell .border-\[\#EFE6D5\],
+html.dark .ssa-app-shell .border-gray-200,
+html.dark .ssa-app-shell .border-gray-100,
+html.dark .ssa-app-shell .divide-gray-100 > :not(:last-child),
+html.dark .ssa-app-shell .divide-gray-200 > :not(:last-child) {
+  border-color: rgba(212, 175, 55, 0.28) !important;
+}
+
+/* Horizontal Tabs Left/Right Edge Fades */
+html.dark .ssa-app-shell .from-\[\#FFFDF9\] {
+  --tw-gradient-from: #1d1614 var(--tw-gradient-from-position);
+}
+html.dark .ssa-app-shell .via-\[\#FFFDF9\]\/95 {
+  --tw-gradient-via: rgba(29, 22, 20, 0.95) var(--tw-gradient-via-position);
+}
+
+/* Kundli & BCP SVG Charts in Dark Mode */
+html.dark .ssa-app-shell svg rect[fill="#FFFDF9"],
+html.dark .ssa-app-shell svg circle[fill="#FFFDF9"] {
+  fill: #191311 !important;
+}
+html.dark .ssa-app-shell svg circle[fill="#FAF6EE"] {
+  fill: #271e1b !important;
+}
+html.dark .ssa-app-shell svg path[fill="#FFFDF9"] {
+  fill: #1d1614 !important;
+}
+html.dark .ssa-app-shell svg path[fill="#FAF6EE"] {
+  fill: #271e1b !important;
+}
+html.dark .ssa-app-shell svg path[fill="#FEF3C7"] {
+  fill: #3d2c12 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg rect[fill="#FFFFFF"] {
+  fill: #2c221e !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#6E1414"],
+html.dark .ssa-app-shell svg .fill-\[\#6E1414\] {
+  fill: #f5d076 !important;
+}
+html.dark .ssa-app-shell svg .fill-\[\#8B1E1E\] {
+  fill: #fda4af !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#6B21A8"],
+html.dark .ssa-app-shell svg .fill-\[\#6B21A8\] {
+  fill: #d8b4fe !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#5C4B3B"] {
+  fill: #deccb4 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#15803D"] {
+  fill: #4ade80 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#1D4ED8"] {
+  fill: #60a5fa !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#B45309"] {
+  fill: #fbbf24 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg text[fill="#DC2626"] {
+  fill: #f87171 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg .ssa-gochar-text {
+  fill: #7dd3fc !important;
+  fill-opacity: 0.78 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg .ssa-gochar-deg {
+  fill: #cbd5e1 !important;
+  fill-opacity: 0.85 !important;
+}
+html.dark .ssa-app-shell svg.ssa-kundli-svg .ssa-gochar-pill {
+  fill: #38bdf8 !important;
+  fill-opacity: 0.14 !important;
+  stroke: #7dd3fc !important;
+  stroke-opacity: 0.65 !important;
+}
+
+/* Hover States in Dark Mode */
+html.dark .ssa-app-shell .hover\:bg-\[\#FAF6EE\]:hover,
+html.dark .ssa-app-shell .hover\:bg-\[\#F3E9D2\]:hover,
+html.dark .ssa-app-shell .hover\:bg-amber-50:hover,
+html.dark .ssa-app-shell .hover\:bg-white\/80:hover,
+html.dark .ssa-app-shell .hover\:bg-white\/60:hover,
+html.dark .ssa-app-shell .hover\:bg-white:hover,
+html.dark .ssa-app-shell .hover\:bg-rose-50:hover {
+  background-color: #352923 !important;
+}
+
+/* Watermark Visibility in Dark Mode */
+html.dark .ssa-app-shell img.mix-blend-multiply {
+  mix-blend-mode: screen !important;
+  opacity: 0.08 !important;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #1a202c !important;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  /* Hide interactive app chrome, navigation tabs, buttons & screen-only blocks */
+  header,
+  aside,
+  nav,
+  footer,
+  button,
+  input,
+  select,
+  a[download],
+  .no-print,
+  .screen-only {
+    display: none !important;
+  }
+
+  /* Reveal dedicated print layout */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Reset containers so full Kundli & Phaladesh span A4 width cleanly */
+  main {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .backdrop-blur,
+  .backdrop-blur-md {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .overflow-x-auto,
+  .overflow-y-auto,
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+
+  /* Clean A4 pagination rules */
+  .print-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-cover-page {
+    break-after: page !important;
+    page-break-after: always !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-avoid-break,
+  .print-report .rounded-xl,
+  .print-report .rounded-2xl,
+  .print-report tr,
+  .print-report svg {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-report h1,
+  .print-report h2,
+  .print-report h3,
+  .print-report h4,
+  .print-section-banner {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-report table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-report thead {
+    display: table-header-group;
+  }
+
+  .print-report svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

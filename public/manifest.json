@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "श्री सम्पूर्ण एस्ट्रोलॉजी — Shree Sampoorna Astrology",
+  "short_name": "सम्पूर्ण",
+  "description": "वैदिक एवं केपी ज्योतिष ऐप — जन्म कुंडली, षोडशवर्ग, विंशोत्तरी दशा, गोचर, पंचांग एवं संपूर्ण फलादेश PDF।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#6E1414",
+  "background_color": "#FFF8F0",
+  "lang": "hi",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

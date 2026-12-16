@@ -1,0 +1,79 @@
+======================================================================
+SHRI SAMPURNA ASTROLOGY — GITHUB, VERCEL & NETLIFY DEPLOYMENT GUIDE
+======================================================================
+
+1. BUILD SETTINGS (Use on both Vercel & Netlify)
+--------------------------------------------------
+- Framework Preset : Vite
+- Install Command  : npm install
+- Build Command    : npm run build
+- Output Directory : dist
+- Node.js Version  : 18+ (20 or 22 recommended)
+
+
+2. ENVIRONMENT VARIABLES (Set in Vercel / Netlify Dashboard)
+------------------------------------------------------------
+- VITE_GOOGLE_CLIENT_ID
+    Your Google OAuth 2.0 Web Client ID (for Google Drive backup/sync).
+    Example: 1234567890-xxxxxxxx.apps.googleusercontent.com
+
+- VITE_GEMINI_API_KEY
+    (Optional) Your Gemini API key for live AI Kundli Chat & Daily Horoscope
+    on static Vercel / Netlify deployments.
+    If not set, the app automatically uses built-in offline Vedic calculations.
+
+(If deploying the full Express Node server via `npm start`, you can also set
+ `GEMINI_API_KEY` and `APP_URL`.)
+
+
+3. DEPLOYING TO GITHUB
+----------------------
+1. Extract the ZIP (or use AI Studio "Save to GitHub").
+2. Confirm `.env` and `.env.local` are NOT committed (.gitignore already excludes them).
+3. Push to a GitHub repository:
+     git init
+     git add .
+     git commit -m "Initial commit: Shri Sampurna Astrology"
+     git branch -M main
+     git remote add origin https://github.com/<your-username>/<your-repo>.git
+     git push -u origin main
+
+
+4. DEPLOYING TO VERCEL (Free Tier — No Credit Card Required)
+------------------------------------------------------------
+1. Go to https://vercel.com/new and import your GitHub repository.
+2. Verify settings (auto-detected from vercel.json):
+     Build Command   : npm run build
+     Output Directory: dist
+3. Add Environment Variables:
+     VITE_GOOGLE_CLIENT_ID = <your client id>
+     VITE_GEMINI_API_KEY   = <your gemini key>  (optional)
+4. Click "Deploy". SPA refresh routing is handled automatically by vercel.json.
+
+
+5. DEPLOYING TO NETLIFY (Free Tier — No Credit Card Required)
+-------------------------------------------------------------
+Option A — GitHub Auto-Deploy:
+1. Go to https://app.netlify.com -> "Add new site" -> "Import an existing project".
+2. Connect GitHub and select your repository.
+3. Build settings:
+     Build command    : npm run build
+     Publish directory: dist
+4. Add `VITE_GOOGLE_CLIENT_ID` and `VITE_GEMINI_API_KEY` under Site configuration
+   -> Environment variables, then deploy.
+   SPA routing is handled automatically by `public/_redirects` (`/* /index.html 200`).
+
+Option B — Netlify Drop (No GitHub Needed):
+1. Run `npm install && npm run build` locally to generate the `dist/` folder.
+2. Drag and drop the `dist/` folder at https://app.netlify.com/drop.
+
+
+6. GOOGLE SIGN-IN & GOOGLE DRIVE ON YOUR NEW DOMAIN
+---------------------------------------------------
+After Vercel or Netlify gives you your live URL (e.g. https://your-app.vercel.app):
+1. Firebase Console -> Authentication -> Settings -> Authorized domains:
+   Add your new domain (`your-app.vercel.app` or `your-app.netlify.app`).
+2. Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client ID:
+   Add `https://your-app.vercel.app` (or `.netlify.app`) to
+   "Authorized JavaScript origins".
+======================================================================

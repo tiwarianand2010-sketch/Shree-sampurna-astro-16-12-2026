@@ -1,0 +1,6 @@
+{
+  "appId": "com.shrisampurna.astrology",
+  "appName": "Shri Sampurna Astrology",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

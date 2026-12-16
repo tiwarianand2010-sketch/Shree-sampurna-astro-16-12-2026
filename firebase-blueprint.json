@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile metadata for cloud sync across devices",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user"
+        },
+        "name": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified or registered user email address"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Phone number in E.164 format"
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["google", "email", "mobile"],
+          "description": "Sign-in method used to create the account"
+        },
+        "driveConnectedEmail": {
+          "type": "string",
+          "description": "Google Drive email connected for optional Drive mirror"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": ["uid", "name", "provider", "createdAt", "updatedAt"]
+    },
+    "KundliRecord": {
+      "title": "KundliRecord",
+      "description": "Saved birth chart record belonging strictly to the owner user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID matching kundliId"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the record owner"
+        },
+        "name": {
+          "type": "string",
+          "description": "Native's full name"
+        },
+        "dob": {
+          "type": "string",
+          "description": "Date of birth in YYYY-MM-DD format"
+        },
+        "tob": {
+          "type": "string",
+          "description": "Time of birth in HH:mm format"
+        },
+        "place": {
+          "type": "object",
+          "description": "Birthplace coordinates and timezone metadata"
+        },
+        "utcOffsetOverride": {
+          "type": "string",
+          "description": "Optional manual UTC offset override"
+        },
+        "lagnaSign": {
+          "type": "integer",
+          "description": "Ascendant Rashi index (1-12)"
+        },
+        "lagnaNameEn": {
+          "type": "string"
+        },
+        "lagnaNameHi": {
+          "type": "string"
+        },
+        "rashiSign": {
+          "type": "integer",
+          "description": "Moon Rashi index (1-12)"
+        },
+        "rashiNameEn": {
+          "type": "string"
+        },
+        "rashiNameHi": {
+          "type": "string"
+        },
+        "clientCreatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deletedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Soft-delete ISO timestamp if deleted"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "name",
+        "dob",
+        "tob",
+        "place",
+        "lagnaSign",
+        "lagnaNameEn",
+        "lagnaNameHi",
+        "rashiSign",
+        "rashiNameEn",
+        "rashiNameHi",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile document"
+    },
+    "/users/{userId}/kundlis/{kundliId}": {
+      "schema": { "$ref": "#/entities/KundliRecord" },
+      "description": "Owner-isolated subcollection of saved Kundli records"
+    }
+  }
+}

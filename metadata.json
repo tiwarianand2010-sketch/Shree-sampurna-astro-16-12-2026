@@ -1,0 +1,8 @@
+{
+  "name": "Remix श्री सम्पूर्णा एस्ट्रोलॉजी - वैदिक ज्योतिष (Shri Sampurna Astrology)",
+  "description": "वैदिक ज्योतिष ऐप - जन्म कुंडली (उत्तर एवं दक्षिण शैली), विंशोत्तरी महादशा, गोचर व साढ़े साती, दैनिक पंचांग, चौघड़िया, होरा एवं APK फ़ाइल डाउनलोड।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
